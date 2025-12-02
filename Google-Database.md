@@ -17,6 +17,7 @@ When a user analyzes an image:
 * Both sets of results are combined into one object.
 
 * A new Firestore document is created under the analysisResults collection.
+Our app does not update or delete any entries—each analysis is simply stored as a separate record
 
 **Querying Data**
 
