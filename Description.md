@@ -1,1 +1,36 @@
-d
+Our team used GitHub mainly to store the final code, so the repository shows only a small number of commits. Most development was done locally and shared internally.
+For the same reason, we did not use the GitHub Issue Board, and it remains empty.
+
+<img width="800" height="auto" alt="image" src="https://github.com/user-attachments/assets/1b569862-cf61-4e53-b3f1-3891df7a3b0d" />
+
+Backend (Node.js + Express)
+
+Only the core files that implement the main logic:
+
+server.js – Starts the Express server and loads all routes.
+
+routes/auth.js – Handles Google OAuth login and callback.
+
+routes/photos.js – Retrieves the user’s Google Photos (metadata + image bytes).
+
+routes/analyze.js – Core pipeline: Vision API → Gemini → save results to Firestore.
+
+services/vision.js – Sends the image to Google Vision API and returns features.
+
+services/gemini.js – Sends Vision features to Gemini and generates risk scoring + explanation.
+
+services/firestore.js – Stores and retrieves analysis results in Firestore.
+
+Frontend (Vite + React)
+
+src/main.tsx – React application entry point.
+
+src/App.tsx – Defines routing and high-level layout.
+
+src/pages/Auth.tsx – Starts Google OAuth login flow.
+
+src/pages/Upload.tsx – Allows user to upload/select photos for analysis.
+
+src/pages/Analysis.tsx – Displays Vision + Gemini results.
+
+src/pages/Dashboard.tsx – Shows history of past results.
