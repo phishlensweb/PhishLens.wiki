@@ -17,3 +17,13 @@ When a user analyzes an image:
 * Both sets of results are combined into one object.
 
 * A new Firestore document is created under the analysisResults collection.
+
+**Querying Data**
+
+* Fetching all results for the logged-in user
+
+* Fetching a specific analysis result by document ID
+
+* Aggregating data for analytics
+
+These records are then displayed on the user dashboard through the frontend.
