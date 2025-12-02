@@ -60,8 +60,6 @@ Gemini receives Vision’s facial landmark data and performs non-trivial reasoni
 - Detailed reasoning  
 - Recommended action  
 
-In this example, Gemini assigns a **90% High Risk** score due to severe 3D facial landmark inconsistencies.
-
 **Screenshot:**  
 ![5-GoogleGeminiAPIResults](https://github.com/user-attachments/assets/878d688e-42cd-45ba-8c0f-877c059c3b06)
 ---
