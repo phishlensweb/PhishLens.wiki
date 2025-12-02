@@ -3,7 +3,7 @@ For the same reason, we did not use the GitHub Issue Board, and it remains empty
 
 <img width="800" height="auto" alt="image" src="https://github.com/user-attachments/assets/1b569862-cf61-4e53-b3f1-3891df7a3b0d" />
 
-Backend (Node.js + Express)
+**Backend (Node.js + Express)**
 
 Only the core files that implement the main logic:
 
@@ -21,7 +21,7 @@ services/gemini.js – Sends Vision features to Gemini and generates risk scorin
 
 services/firestore.js – Stores and retrieves analysis results in Firestore.
 
-Frontend (Vite + React)
+**Frontend (Vite + React)**
 
 src/main.tsx – React application entry point.
 
