@@ -1,29 +1,155 @@
-**How we created our Google database**
+# 4) Google Database – Firestore
 
-We use Google Firestore to store user images and analysis results. Our database has three main collections: images, results, and users. When a user uploads or selects a photo, the backend creates a new document in the images collection with fields such as the image ID, user ID, source, and timestamps. After the image is processed using Google Vision and Gemini, the final analysis is saved as a new document in the results collection. We do not update or delete old records; each analysis is stored separately and later retrieved by the frontend when showing the user's history.
+## Part 1: Setup and Data Structure
 
-**How data is added, updated, removed, and queried**
+### Setup
+- **Database**: Google Cloud Firestore (NoSQL)
+- **Project ID**: `phishlens-478600`
+- **Library**: `@google-cloud/firestore` v7.10.0
+- **Authentication**: Service account JSON via `GOOGLE_APPLICATION_CREDENTIALS`
 
-Adding Data
+### Initialization
+```js
+import { Firestore } from '@google-cloud/firestore';
+const db = new Firestore({ projectId: process.env.FIRESTORE_PROJECT_ID });
+```
 
-When a user analyzes an image:
+---
 
-* Vision results are generated.
+## Collections
 
-* Gemini reasoning results are generated.
+### **1. users — User authentication data**
+```json
+{
+  "userId": "123456789",
+  "email": "user@example.com",
+  "name": "John Doe",
+  "googleTokens": {
+    "access_token": "...",
+    "refresh_token": "..."
+  }
+}
+```
 
-* Both sets of results are combined into one object.
+### **2. images — Image metadata**
+```json
+{
+  "imageId": "img_1701513330123",
+  "userId": "user@example.com",
+  "source": "upload",
+  "createdAt": "2024-12-02T10:15:30.000Z"
+}
+```
 
-* A new Firestore document is created under the analysisResults collection.
+### **3. results — Analysis results**
+```json
+{
+  "imageId": "img_1701513330123",
+  "userId": "user@example.com",
+  "vision": { "facesCount": 2 },
+  "gemini": { "risk": 45, "reason": "..." }
+}
+```
 
-Our app does not update or delete any entries—each analysis is simply stored as a separate record
+### **4. analytics_daily — Daily metrics**
+Document ID format: `YYYY-MM-DD`
 
-**Querying Data**
+---
 
-* Fetching all results for the logged-in user
+## Part 2: Operations and Queries
 
-* Fetching a specific analysis result by document ID
+### Adding Data
 
-* Aggregating data for analytics
+#### **Add User (auth.js)**
+```js
+await colUsers().doc(user.id).set(
+  { userId, email, name, googleTokens },
+  { merge: true }
+);
+```
 
-These records are then displayed on the user dashboard through the frontend.
+#### **Add Image (analyze.js)**
+```js
+await colImages().doc(imageId).set(
+  { imageId, userId, source, createdAt },
+  { merge: true }
+);
+```
+
+#### **Add Result (analyze.js)**
+```js
+await colResults().doc(imageId).set(
+  { imageId, vision, gemini, timestamp },
+  { merge: true }
+);
+```
+
+---
+
+### Updating Data
+All write operations use:
+```js
+set(data, { merge: true })
+```
+
+This means:
+- Document is created if it doesn't exist  
+- Only specified fields update  
+- Other fields remain unchanged  
+
+---
+
+### Removing Data
+The application does **not** delete data.  
+All stored results remain in Firestore indefinitely.
+
+---
+
+## Queries
+
+### **Query 1: Get document by ID**
+```js
+const doc = await colUsers().doc(userId).get();
+const data = doc.exists ? doc.data() : null;
+```
+
+### **Query 2: Filter by field**
+```js
+const snap = await colUsers()
+  .where("email", "==", userEmail)
+  .get();
+```
+
+### **Query 3: Get all results for a user**
+```js
+const snap = await colResults()
+  .where("userId", "==", userId)
+  .get();
+```
+
+### **Query 4: Get all with ordering**
+```js
+const snap = await colResults()
+  .orderBy("createdAt", "desc")
+  .limit(50)
+  .get();
+```
+
+### **Query 5: Get specific result**
+```js
+const doc = await colResults().doc(imageId).get();
+```
+
+---
+
+## Operations Summary
+
+| Operation      | Method        | Trigger              | Collection |
+|----------------|--------------|----------------------|------------|
+| Create User    | set(merge)   | OAuth login          | users      |
+| Create Image   | set(merge)   | Upload               | images     |
+| Store Result   | set(merge)   | Analysis completed   | results    |
+| Get by ID      | doc().get()  | View details         | all        |
+| Filter Query   | where().get()| List data            | users/results |
+| Order & Limit  | orderBy()    | Paginated list       | results    |
+
