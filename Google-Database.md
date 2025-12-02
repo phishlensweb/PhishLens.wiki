@@ -6,3 +6,14 @@ Each time the user analyzes a photo, we save one document in this collection. Th
 
 **How data is added, updated, removed, and queried**
 
+Adding Data
+
+When a user analyzes an image:
+
+* Vision results are generated.
+
+* Gemini reasoning results are generated.
+
+* Both sets of results are combined into one object.
+
+* A new Firestore document is created under the analysisResults collection.
