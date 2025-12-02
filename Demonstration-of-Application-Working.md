@@ -69,4 +69,6 @@ Gemini receives Vision’s facial landmark data and performs non-trivial reasoni
 <img width="800" height="auto" alt="image" src="https://github.com/user-attachments/assets/c1c5b91b-3019-4b0a-adf7-18cde8a7886f" />
 <img width="800" height="auto" alt="image" src="https://github.com/user-attachments/assets/fd298609-7459-401b-b7eb-ae6dd225bcaf" />
 <img width="800" height="auto" alt="image" src="https://github.com/user-attachments/assets/354f5381-73e6-4f33-b50a-1e2db8e10733" />
+![WhatsApp Image 2025-12-02 at 11 48 54_916f7450](https://github.com/user-attachments/assets/42ac4c65-ce18-41c6-9806-8dd186e63e9c)
+![WhatsApp Image 2025-12-02 at 11 48 54_4e5fe31f](https://github.com/user-attachments/assets/84382bbc-e179-4cd9-8c9f-2ae53149ff57)
 
