@@ -1,7 +1,7 @@
 Our team used GitHub mainly to store the final code, so the repository shows only a small number of commits. Most development was done locally and shared internally.
 For the same reason, we did not use the GitHub Issue Board, and it remains empty.
 
-<img width="800" height="auto" alt="image" src="https://github.com/user-attachments/assets/1b569862-cf61-4e53-b3f1-3891df7a3b0d" />
+<img width="800" height="auto" alt="image" src="https://github.com/user-attachments/assets/d44a8860-a8c1-4635-ba1f-2b8df2bfc4b2" />
 
 **Backend (Node.js + Express)**
 
