@@ -1,7 +1,9 @@
 Our team used GitHub mainly to store the final code, so the repository shows only a small number of commits. Most development was done locally and shared internally.
 For the same reason, we did not use the GitHub Issue Board, and it remains empty.
 
-<img width="800" height="auto" alt="image" src="https://github.com/user-attachments/assets/d44a8860-a8c1-4635-ba1f-2b8df2bfc4b2" />
+<img width="800" height="auto" alt="image" src="https://github.com/user-attachments/assets/f4e98cf9-9c8b-4b11-a285-8d37a7a9bedb" />
+
+<img width="800" height="auto" alt="image" src="https://github.com/user-attachments/assets/f74a1fae-48cf-4b5e-b36c-c4438b8daf75" />
 
 <img width="800" height="auto" alt="image" src="https://github.com/user-attachments/assets/50db8fb8-d241-4b80-9cd9-582f04ca803c" />
 
