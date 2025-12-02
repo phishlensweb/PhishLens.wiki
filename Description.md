@@ -5,6 +5,11 @@ For the same reason, we did not use the GitHub Issue Board, and it remains empty
 
 <img width="800" height="auto" alt="image" src="https://github.com/user-attachments/assets/50db8fb8-d241-4b80-9cd9-582f04ca803c" />
 
+<img width="800" height="auto" alt="image" src="https://github.com/user-attachments/assets/f9019812-fe86-4fd0-8087-104af59d826e" />
+
+<img width="800" height="auto" alt="image" src="https://github.com/user-attachments/assets/212b3170-a2e7-4286-afc2-17eebad9ad5b" />
+
+
 **Backend (Node.js + Express)**
 
 Only the core files that implement the main logic:
