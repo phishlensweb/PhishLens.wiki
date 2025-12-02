@@ -1,8 +1,6 @@
 **How we created our Google database**
 
-For our project we used Google Firestore because it is easy to connect with a Node.js backend and works well with JSON data. Our teammate created the Firestore database inside our Google Cloud project, and we added a collection to store all of the analysis results from our app.
-
-Each time the user analyzes a photo, we save one document in this collection. The document includes the image information, the Google Vision output, the Gemini explanation, and a timestamp. This lets us keep a history of all past analyses.
+We use Google Firestore to store user images and analysis results. Our database has three main collections: images, results, and users. When a user uploads or selects a photo, the backend creates a new document in the images collection with fields such as the image ID, user ID, source, and timestamps. After the image is processed using Google Vision and Gemini, the final analysis is saved as a new document in the results collection. We do not update or delete old records; each analysis is stored separately and later retrieved by the frontend when showing the user's history.
 
 **How data is added, updated, removed, and queried**
 
