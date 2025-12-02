@@ -1,14 +1,6 @@
-# 3) Demonstration of Application Working
+## User 1 – Full Demonstration
 
-This section demonstrates the complete PhishLens workflow for two different users, including 
-photo retrieval, Google Vision API processing, Google Gemini reasoning, Firestore storage, 
-and the behavior when new images are added.
-
----
-
-## 3.1 User 1 – Full Demonstration
-
-### 3.1.1 User 1 Login and Photo Retrieval
+### User 1 Login and Photo Retrieval
 User 1 logs into the application using Google Photos or Pinterest OAuth.  
 The dashboard displays the images available for analysis.
 
@@ -17,7 +9,7 @@ The dashboard displays the images available for analysis.
 
 ---
 
-### 3.1.2 Vision API Results (User 1)
+### Vision API Results (User 1)
 Google Vision API processes User 1's selected images, returning:
 - Face bounding boxes  
 - Facial landmarks  
@@ -29,7 +21,7 @@ Google Vision API processes User 1's selected images, returning:
 
 ---
 
-### 3.1.3 Gemini API Results (User 1)
+### Gemini API Results (User 1)
 Gemini receives Vision results and provides:
 - Risk score (0–100)  
 - Suspected manipulation types  
@@ -41,7 +33,7 @@ Gemini receives Vision results and provides:
 
 ---
 
-### 3.1.4 Firestore Storage for User 1
+### Firestore Storage for User 1
 The complete processed result is stored in Firestore as a structured record containing:
 - User ID  
 - Photo URL  
@@ -54,7 +46,7 @@ The complete processed result is stored in Firestore as a structured record cont
 
 ---
 
-### 3.1.5 Adding a New Image for User 1
+### Adding a New Image for User 1
 When User 1 adds a new image to their Social Network X account, PhishLens detects it as *new* (Step 3a) and triggers full processing.
 
 **Before Adding Image:**  
@@ -65,9 +57,9 @@ When User 1 adds a new image to their Social Network X account, PhishLens detect
 
 ---
 
-## 3.2 User 2 – Full Demonstration
+## User 2 – Full Demonstration
 
-### 3.2.1 User 2 Login and Photo Retrieval
+### User 2 Login and Photo Retrieval
 User 2 logs in with a separate account.  
 A different set of personal images is retrieved and displayed.
 
@@ -76,7 +68,7 @@ A different set of personal images is retrieved and displayed.
 
 ---
 
-### 3.2.2 Vision API Results (User 2)
+### Vision API Results (User 2)
 Vision API detects facial and contextual features in User 2’s photos.
 
 **Screenshot:**  
@@ -84,7 +76,7 @@ Vision API detects facial and contextual features in User 2’s photos.
 
 ---
 
-### 3.2.3 Gemini API Results (User 2)
+### Gemini API Results (User 2)
 Gemini generates explanations and risk evaluations for User 2's images.
 
 **Screenshot:**  
@@ -92,7 +84,7 @@ Gemini generates explanations and risk evaluations for User 2's images.
 
 ---
 
-### 3.2.4 Firestore Storage for User 2
+### Firestore Storage for User 2
 User 2's processed records are saved separately in Firestore.
 
 **Screenshot:**  
@@ -100,7 +92,7 @@ User 2's processed records are saved separately in Firestore.
 
 ---
 
-## 3.3 Summary of System Behavior
+## Summary of System Behavior
 Across both users, the system correctly:
 - Retrieves distinct photos per user  
 - Skips already-processed images (Step 3a)  
