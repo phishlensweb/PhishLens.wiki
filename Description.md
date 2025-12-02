@@ -11,6 +11,8 @@ For the same reason, we did not use the GitHub Issue Board, and it remains empty
 
 <img width="800" height="auto" alt="image" src="https://github.com/user-attachments/assets/212b3170-a2e7-4286-afc2-17eebad9ad5b" />
 
+<img width="800" height="auto" alt="image" src="https://github.com/user-attachments/assets/6cfd7cd7-5f8d-4887-b804-1ce9cb5034ca" />
+
 
 **Backend (Node.js + Express)**
 
